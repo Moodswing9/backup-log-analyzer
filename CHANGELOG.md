@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.8.2] — 2026-12-19
 ### Fixed
 - `/analyze-log` said it calls Claude Haiku 4.5; it calls Claude Opus 5.5 (low effort), like the web app. The skill FAQ no longer refers to Haiku
 
