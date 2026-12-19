@@ -162,7 +162,7 @@ A: Add a sentence to the single-mode system prompt under "What to look for" spec
 A: Confirm `route.ts` returns a `Response` with a `ReadableStream` body and `Content-Type: text/plain; charset=utf-8`. The client must call `getReader()` in a `while(true)` loop — not `await response.text()`, which buffers the entire body and misses streaming.
 
 **Q: How do I raise the 50 000-char limit?**
-A: Change `MAX_CHARS = 50000` in `route.ts` and `MAX_CHARS_EACH = 25000` for diff mode. Haiku's context window is ~200k tokens; 50k chars ≈ 12.5k tokens — well within limits. Monitor latency and cost at higher values.
+A: Change `MAX_CHARS = 50000` in `route.ts` and `MAX_CHARS_EACH = 25000` for diff mode. 50k chars ≈ 12.5k tokens, far below Claude Opus 5.5's context window. Monitor latency and cost at higher values.
 
 **Q: What's the difference between a HIGH and CRITICAL result?**
 A: CRITICAL = data at risk or service completely down (e.g., all backups failing, PPDM unreachable). HIGH = significant failure with impact on backup success rate but not total outage. Use severity to prioritise — page on CRITICAL, ticket on HIGH.

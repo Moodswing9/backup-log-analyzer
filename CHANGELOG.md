@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+### Fixed
+- `/analyze-log` said it calls Claude Haiku 4.5; it calls Claude Opus 5.5 (low effort), like the web app. The skill FAQ no longer refers to Haiku
+
+### Security
+- `semver` 6.x (dev dependency, via the build toolchain) updated: ReDoS in range parsing (GHSA-rfgr-cjwv-66j6)
+- `SECURITY.md`: report vulnerabilities privately through GitHub
+
+### Changed
+- GitHub Actions are pinned to commit SHAs (Dependabot keeps them updated)
+
 ## [0.8.1] — 2026-11-15
 ### Security
 - `minimatch` 10.2.6 → 11.0.8 through an npm override: the 10.x line had a denial-of-service issue (Dependabot alert #60). Even the latest ESLint still asks for 10.x, so the override stays until it moves to 11. Development dependency only

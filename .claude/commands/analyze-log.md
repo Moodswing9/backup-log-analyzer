@@ -1,5 +1,5 @@
 ---
-description: Analyze a local backup or infrastructure log file — severity, root causes, and fix commands via Claude Haiku 4.5. Supports diff mode to compare two captures.
+description: Analyze a local backup or infrastructure log file — severity, root causes, and fix commands via Claude Opus 5.5. Supports diff mode to compare two captures.
 argument-hint: "<log-file-path> [--diff <second-log-file>]"
 allowed-tools: ["Bash", "Read"]
 ---
@@ -28,7 +28,7 @@ Note the character count of each file. Log files are chronological — the most 
 - **Diff mode:** if either file exceeds 25,000 characters, keep the last 25,000 characters of that file.
 - If a file is very large (> 500,000 chars / ~500 KB), recommend the user pre-filter with `tail -n 2000 <file>` and re-run rather than feeding a blind truncation.
 
-## Step 3 — Run PII redaction and call Claude Haiku 4.5
+## Step 3 — Run PII redaction and call Claude Opus 5.5
 
 Use the Bash tool to run the following Python script. Substitute the actual file paths from Step 1 into `PRIMARY` and `DIFF` (set `DIFF = None` when not in diff mode):
 
